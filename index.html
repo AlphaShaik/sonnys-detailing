@@ -143,22 +143,24 @@
   .ticks span { display: inline-flex; align-items: center; gap: 8px; }
   .ticks span::before { content: ""; width: 7px; height: 7px; rotate: 45deg; background: var(--gold); }
 
-  /* polish */
-  .polish { position: relative; border-radius: 26px; overflow: hidden; aspect-ratio: 4/3.2; background: var(--ink-2); border: 1px solid var(--line);
-    box-shadow: 0 40px 80px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(232,185,49,.08); isolation: isolate; touch-action: pan-y; }
-  .polish img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(.9) contrast(.58) brightness(.62) sepia(.25) blur(1.4px); transform: scale(1.02); }
-  .polish::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: screen; opacity: .8;
-    background: repeating-radial-gradient(circle at 62% 38%, rgba(255,255,255,.07) 0 1px, transparent 1px 5px),
-                repeating-radial-gradient(circle at 18% 78%, rgba(255,255,255,.05) 0 1px, transparent 1px 7px),
-                linear-gradient(180deg, rgba(200,190,170,.12), rgba(120,110,90,.18)); }
-  .polish canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; }
-  .polish .tag { position: absolute; z-index: 3; left: 16px; right: 16px; bottom: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; pointer-events: none;
-    font: 700 12px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; }
-  .polish .tag > span { padding: 10px 14px; border-radius: 999px; background: rgba(10,10,11,.66); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid var(--line); }
-  .polish .tag b { color: var(--gold); font-weight: 800; }
-  .polish .hint { position: absolute; z-index: 3; top: 16px; left: 16px; font: 700 12px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--ink);
-    background: var(--gold); padding: 9px 13px; border-radius: 999px; pointer-events: none; transition: opacity .5s; }
-  .polish.is-touched .hint { opacity: 0; }
+  /* reflective car stage */
+  .hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+  .hero h1 { font-size: clamp(52px, 7vw, 116px); }
+  .hero > div:first-child { position: relative; z-index: 1; }
+  .stage { position: relative; z-index: 0; aspect-ratio: 16/10; width: calc(100% + var(--gutter) + 24px); margin-left: -24px; background: #000; overflow: hidden; touch-action: pan-y; isolation: isolate;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent), linear-gradient(180deg, transparent, #000 12%, #000 78%, transparent);
+    -webkit-mask-composite: source-in;
+            mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent), linear-gradient(180deg, transparent, #000 12%, #000 78%, transparent);
+            mask-composite: intersect; }
+  @media (max-width: 900px) { .stage { width: calc(100% + var(--gutter) * 2); margin-left: calc(var(--gutter) * -1); } }
+  .stage img, .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .stage img { object-fit: cover; object-position: 45% 35%; }
+  .stage canvas { opacity: 0; transition: opacity 1s var(--ease); }
+  .stage.is-ready canvas { opacity: 1; }
+  .stage .hint { position: absolute; left: 0; right: 0; bottom: 13%; z-index: 2; display: flex; justify-content: center; align-items: center; gap: 12px; pointer-events: none;
+    font: 700 11px/1 var(--body); letter-spacing: .28em; text-transform: uppercase; color: rgba(244,241,234,.5); transition: opacity .8s; }
+  .stage .hint::before, .stage .hint::after { content: ""; width: 26px; height: 1px; background: rgba(232,185,49,.6); }
+  .stage.is-touched .hint { opacity: 0; }
 
   /* marquee */
   .marquee { position: relative; z-index: 2; overflow: hidden; padding: 30px 0; border-block: 1px solid var(--line); background: rgba(10,10,11,.35); }
@@ -314,11 +316,10 @@
       </div>
       <div class="ticks reveal d3"><span>We come to you</span><span>Exclusively by appointment</span><span>Inside &amp; out</span></div>
     </div>
-    <div class="polish reveal d2" data-polish data-demo data-cursor-pad="Polish">
-      <img src="assets/p02.jpg" alt="Classic VW Golf 16V with a Sonny's Detailing plate, freshly detailed" />
+    <div class="stage reveal d2" id="stage" data-stage data-cursor-pad="Ripple">
+      <img src="assets/hero-car.jpg" alt="A sports car on black, mirrored in a wet floor" />
       <canvas aria-hidden="true"></canvas>
-      <span class="hint">Move to polish</span>
-      <div class="tag"><span>Before → <b>After</b></span><span>Shine <b data-shine>0%</b></span></div>
+      <span class="hint">Move across the water</span>
     </div>
   </section>
 
@@ -605,78 +606,115 @@ function updateCarousel() {
   dragbar.style.transform = `translateX(${k * 233}%)`;
 }
 
-/* polish reveal */
-const sampler = document.createElement('canvas'); sampler.width = 32; sampler.height = 24;
-const sctx = sampler.getContext('2d', { willReadFrequently: true });
-const polishes = [...document.querySelectorAll('[data-polish]')].map(el => {
-  const img = el.querySelector('img'), cv = el.querySelector('canvas'), ctx = cv.getContext('2d');
-  const gC = document.createElement('canvas'), gx = gC.getContext('2d');
-  const mC = document.createElement('canvas'), mxx = mC.getContext('2d');
-  const S = { el, img, cv, ctx, gC, gx, mC, mx: mxx, w: 0, h: 0, dpr: 1, x: null, y: null, tx: null, ty: null, over: false, last: -1e9, dirty: false, ready: false,
-    meter: el.querySelector('[data-shine]'), sampleAt: 0, pct: 0, demo: el.hasAttribute('data-demo') && !reduce ? { t: -1.1 } : null, visible: true };
-  const drawGloss = () => {
-    const W = gC.width, H = gC.height, iw = img.naturalWidth, ih = img.naturalHeight, s = Math.max(W/iw, H/ih);
-    gx.clearRect(0, 0, W, H);
-    gx.filter = 'saturate(1.2) contrast(1.1) brightness(1.06)';
-    gx.drawImage(img, (W - iw*s)/2, (H - ih*s)/2, iw*s, ih*s); gx.filter = 'none';
-    const g = gx.createLinearGradient(0, 0, W, H);
-    g.addColorStop(.3, 'rgba(255,255,255,0)'); g.addColorStop(.48, 'rgba(255,236,180,.12)'); g.addColorStop(.52, 'rgba(255,255,255,.16)'); g.addColorStop(.7, 'rgba(255,255,255,0)');
-    gx.fillStyle = g; gx.fillRect(0, 0, W, H);
-  };
-  const size = () => {
-    const r = el.getBoundingClientRect(); if (!r.width) return;
-    S.dpr = Math.min(devicePixelRatio, 1.5); S.w = r.width; S.h = r.height;
-    for (const c of [cv, gC, mC]) { c.width = Math.round(r.width * S.dpr); c.height = Math.round(r.height * S.dpr); }
-    if (img.complete && img.naturalWidth) { drawGloss(); S.ready = true; }
-    S.dirty = true;
-  };
-  if (img.complete) size(); else img.addEventListener('load', size);
-  addEventListener('resize', size);
-  const local = (cx, cy) => { const r = el.getBoundingClientRect(); S.tx = (cx - r.left) * (S.w / r.width); S.ty = (cy - r.top) * (S.h / r.height); S.over = true; S.demo = null; el.classList.add('is-touched'); };
+/* reflective car stage: photo above the waterline, live rippling reflection below */
+const SIM_FRAG = `
+  uniform sampler2D prev; uniform vec2 texel; uniform vec3 drop; uniform float radius; uniform float aspect; varying vec2 vUv;
+  void main(){
+    vec4 s = texture2D(prev, vUv);
+    float avg = ( texture2D(prev, vUv + vec2(texel.x,0.)).r + texture2D(prev, vUv - vec2(texel.x,0.)).r
+                + texture2D(prev, vUv + vec2(0.,texel.y)).r + texture2D(prev, vUv - vec2(0.,texel.y)).r ) * .25;
+    float vel = (s.g + (avg - s.r) * 2.0) * 0.985;
+    float h = (s.r + vel) * 0.997;
+    vec2 d = vUv - drop.xy; d.x *= aspect; float l = length(d);
+    if (l < radius) h += drop.z * (0.5 + 0.5 * cos(3.14159 * l / radius));
+    gl_FragColor = vec4(h, vel, 0., 1.);
+  }`;
+const stageTick = (() => {
+  const el = document.getElementById('stage'); if (!el) return () => {};
+  const cv = el.querySelector('canvas');
+  let gl;
+  try { gl = new THREE.WebGLRenderer({ canvas: cv, antialias: false }); } catch (_) { return () => {}; }
+  gl.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  const HORIZON = .52; // waterline, as a fraction of the card height from the top
+  const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), quad = new THREE.PlaneGeometry(2, 2);
+  const vert = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
+  const SW = 256, SH = 160, opts = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false };
+  let A = new THREE.WebGLRenderTarget(SW, SH, opts), B = new THREE.WebGLRenderTarget(SW, SH, opts);
+  const sim = new THREE.ShaderMaterial({ vertexShader: vert, fragmentShader: SIM_FRAG,
+    uniforms: { prev: { value: null }, texel: { value: new THREE.Vector2(1/SW, 1/SH) }, drop: { value: new THREE.Vector3(-9, -9, 0) }, radius: { value: .02 }, aspect: { value: SW/SH } } });
+  const simScene = new THREE.Scene(); simScene.add(new THREE.Mesh(quad, sim));
+  const view = new THREE.ShaderMaterial({ vertexShader: vert,
+    uniforms: { tImg: { value: null }, tRip: { value: null }, texel: { value: new THREE.Vector2(1/SW, 1/SH) }, time: { value: 0 }, aspect: { value: 1.6 },
+      horizon: { value: HORIZON }, zoom: { value: 1.12 }, imgAsp: { value: 1230/626 }, imgH: { value: .415 }, carX: { value: .445 }, par: { value: 0 }, light: { value: .5 } },
+    fragmentShader: `
+      uniform sampler2D tImg; uniform sampler2D tRip; uniform vec2 texel; uniform float time; uniform float aspect;
+      uniform float horizon; uniform float zoom; uniform float imgAsp; uniform float imgH; uniform float carX; uniform float par; uniform float light;
+      varying vec2 vUv;
+      float H(vec2 p){ return texture2D(tRip, p).r; }
+      float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233))) * 43758.5453); }
+      // q: card coords in card-width units, y pointing down
+      vec3 photo(vec2 q, float yh){
+        float W = zoom, Hm = zoom / imgAsp;
+        vec2 t = vec2((q.x - (0.5 - carX * W + par)) / W, (q.y - (yh - imgH * Hm)) / Hm);
+        if (t.x < 0. || t.x > 1. || t.y < 0.) return vec3(0.);
+        t.y = min(t.y, imgH);
+        return texture2D(tImg, vec2(t.x, 1. - t.y)).rgb;
+      }
+      void main(){
+        float h = 1. / aspect, yh = horizon * h;
+        vec2 q = vec2(vUv.x, (1. - vUv.y) * h);
+        vec3 col;
+        if (q.y < yh) {
+          col = photo(q, yh);
+          float lum = dot(col, vec3(.299, .587, .114));
+          float band = exp(-pow((q.x - light + (yh - q.y) * .9) * 6.5, 2.));
+          col += vec3(1., .9, .68) * band * smoothstep(.12, .75, lum) * .32;
+        } else {
+          float d = q.y - yh;
+          vec2 e = texel * 1.5;
+          vec2 n = vec2(H(vUv - vec2(e.x,0.)) - H(vUv + vec2(e.x,0.)), H(vUv - vec2(0.,e.y)) - H(vUv + vec2(0.,e.y)));
+          float shimmer = sin(d * 220. - time * 1.6) * .0012 * smoothstep(0., .05, d);
+          vec3 r = photo(vec2(q.x + n.x * .22 + shimmer, yh - d - n.y * .22), yh);
+          col = r * .6 * exp(-d * 4.2);
+          float l = dot(n, normalize(vec2(-.5, .85)));
+          col += vec3(1., .86, .55) * clamp(l * 12., 0., .55) * exp(-d * 1.5);
+          col -= vec3(.02) * clamp(-l * 9., 0., 1.);
+          vec2 cell = floor(gl_FragCoord.xy / 2.5); float hs = hash(cell);
+          float near = exp(-d * 40.);
+          float tw = .5 + .5 * sin(time * (1.5 + hs * 4.) + hs * 50.);
+          col += step(mix(.9975, .97, near), hs) * tw * (.45 + 1.1 * near) * exp(-d * 2.5) * vec3(1., .96, .86);
+        }
+        gl_FragColor = vec4(max(col, 0.), 1.);
+      }` });
+  const viewScene = new THREE.Scene(); viewScene.add(new THREE.Mesh(quad, view));
+  let ready = false, visible = true;
+  new THREE.TextureLoader().load('assets/hero-car.jpg', t => { t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; view.uniforms.tImg.value = t; ready = true; el.classList.add('is-ready'); });
+  const size = () => { const w = el.clientWidth, h = el.clientHeight; if (!w) return; gl.setSize(w, h, false); view.uniforms.aspect.value = w / h; };
+  size(); addEventListener('resize', size);
+  new IntersectionObserver(([en]) => visible = en.isIntersecting).observe(el);
+
+  const S = { over: false, u: 0, v: 0, lu: null, lv: null, moved: false, light: .5, par: 0, drip: .5, splash: null };
+  const local = (cx, cy) => { const r = el.getBoundingClientRect(); S.u = (cx - r.left) / r.width; S.v = 1 - (cy - r.top) / r.height; S.over = S.moved = true; el.classList.add('is-touched'); };
   el.addEventListener('pointermove', e => local(e.clientX, e.clientY));
-  el.addEventListener('pointerleave', () => { S.over = false; S.x = null; });
   el.addEventListener('touchmove', e => { const t = e.touches[0]; if (t) local(t.clientX, t.clientY); }, { passive: true });
-  el.addEventListener('touchend', () => { S.over = false; S.x = null; });
-  new IntersectionObserver(([en]) => S.visible = en.isIntersecting).observe(el);
-  return S;
-});
-function stamp(S, x, y, r) {
-  const X = x*S.dpr, Y = y*S.dpr, Rr = r*S.dpr, g = S.mx.createRadialGradient(X, Y, 0, X, Y, Rr);
-  g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(.55, 'rgba(0,0,0,.9)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-  S.mx.fillStyle = g; S.mx.beginPath(); S.mx.arc(X, Y, Rr, 0, Math.PI*2); S.mx.fill();
-}
-function updatePolish(dt, now) {
-  for (const S of polishes) {
-    if (!S.ready || !S.visible) continue;
-    let tx = S.tx, ty = S.ty, active = S.over;
-    if (S.demo) {
-      S.demo.t += dt / 2.2;
-      if (S.demo.t > 1) { S.demo = null; S.x = null; }
-      else if (S.demo.t > 0) { const t = S.demo.t; tx = S.w * (.1 + .8*t); ty = S.h * (.5 + .16*Math.sin(t*Math.PI*3)); active = true; }
-    }
-    if (active && tx != null) {
-      if (S.x == null) { S.x = tx; S.y = ty; }
-      const nx = S.x + (tx - S.x) * .45, ny = S.y + (ty - S.y) * .45;
-      const d = Math.hypot(nx - S.x, ny - S.y), r = Math.min(S.w, S.h) * .12;
-      const n = Math.max(1, Math.ceil(d / (r * .25)));
-      for (let i = 1; i <= n; i++) stamp(S, S.x + (nx - S.x)*i/n, S.y + (ny - S.y)*i/n, r);
-      S.x = nx; S.y = ny; S.last = now; S.dirty = true;
-    } else if (now - S.last > 2600 && S.pct > 0) {
-      S.mx.globalCompositeOperation = 'destination-out'; S.mx.fillStyle = 'rgba(0,0,0,.035)';
-      S.mx.fillRect(0, 0, S.mC.width, S.mC.height); S.mx.globalCompositeOperation = 'source-over'; S.dirty = true;
-    }
-    if (S.dirty) {
-      const { ctx, cv } = S; ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(S.gC, 0, 0);
-      ctx.globalCompositeOperation = 'destination-in'; ctx.drawImage(S.mC, 0, 0); ctx.globalCompositeOperation = 'source-over'; S.dirty = false;
-    }
-    if (now - S.sampleAt > 200) {
-      S.sampleAt = now; sctx.clearRect(0, 0, 32, 24); sctx.drawImage(S.mC, 0, 0, 32, 24);
-      const a = sctx.getImageData(0, 0, 32, 24).data; let sum = 0; for (let i = 3; i < a.length; i += 4) sum += a[i];
-      let pct = Math.round(sum / (32*24*255) * 100); if (pct < 2 && now - S.last > 2600) { S.mx.clearRect(0, 0, S.mC.width, S.mC.height); pct = 0; S.dirty = true; }
-      S.pct = pct; if (S.meter) S.meter.textContent = pct + '%';
-    }
+  el.addEventListener('pointerleave', () => { S.over = false; S.lu = null; });
+  el.addEventListener('touchend', () => { S.over = false; S.lu = null; });
+  el.addEventListener('pointerdown', e => { local(e.clientX, e.clientY); if (S.v < 1 - HORIZON) S.splash = { u: S.u, v: S.v }; });
+
+  function step(u, v, s, r = .02) {
+    sim.uniforms.prev.value = A.texture; sim.uniforms.drop.value.set(u, v, s); sim.uniforms.radius.value = r;
+    gl.setRenderTarget(B); gl.render(simScene, cam); [A, B] = [B, A];
   }
-}
+  const water = 1 - HORIZON; // vUv.y below this is water
+  return (dt, t) => {
+    if (!ready || !visible) return;
+    if (S.splash) { step(S.splash.u, S.splash.v, .5, .045); S.splash = null; }
+    if (S.moved && S.v < water) {
+      const sp = S.lu == null ? 0 : Math.min(Math.hypot(S.u - S.lu, S.v - S.lv) * 40, 1);
+      if (S.lu != null) step((S.u + S.lu) / 2, (S.v + S.lv) / 2, .012 + sp * .05, .018);
+      step(S.u, S.v, .012 + sp * .05, .018); S.lu = S.u; S.lv = S.v;
+    } else { step(-9, -9, 0); if (S.v >= water) S.lu = null; }
+    step(-9, -9, 0);
+    S.moved = false;
+    if (!reduce) { S.drip -= dt; if (S.drip < 0) { S.drip = .5 + Math.random() * 1.1; step(.08 + Math.random() * .84, water * (.25 + Math.random() * .7), .035, .01); } }
+    const lightTarget = S.over && S.v >= water ? S.u : .5 + .55 * Math.sin(t * .32);
+    S.light += (lightTarget - S.light) * (S.over ? .08 : .02);
+    S.par += ((S.over ? (S.u - .5) * -.02 : 0) - S.par) * .05;
+    gl.setRenderTarget(null);
+    view.uniforms.tRip.value = A.texture; view.uniforms.time.value = t; view.uniforms.light.value = S.light; view.uniforms.par.value = S.par;
+    gl.render(viewScene, cam);
+  };
+})();
 
 /* liquid background: black paint, gold glints */
 const canvas = document.getElementById('liquid');
@@ -703,18 +741,7 @@ const liquidTick = (() => {
   const simMat = new THREE.ShaderMaterial({
     uniforms: { prev: { value: null }, texel: { value: new THREE.Vector2() }, drop: { value: new THREE.Vector3(-9, -9, 0) }, radius: { value: .02 }, aspect: { value: 1 } },
     vertexShader: vert,
-    fragmentShader: `
-      uniform sampler2D prev; uniform vec2 texel; uniform vec3 drop; uniform float radius; uniform float aspect; varying vec2 vUv;
-      void main(){
-        vec4 s = texture2D(prev, vUv);
-        float avg = ( texture2D(prev, vUv + vec2(texel.x,0.)).r + texture2D(prev, vUv - vec2(texel.x,0.)).r
-                    + texture2D(prev, vUv + vec2(0.,texel.y)).r + texture2D(prev, vUv - vec2(0.,texel.y)).r ) * .25;
-        float vel = (s.g + (avg - s.r) * 2.0) * 0.985;
-        float h = (s.r + vel) * 0.997;
-        vec2 d = vUv - drop.xy; d.x *= aspect; float l = length(d);
-        if (l < radius) h += drop.z * (0.5 + 0.5 * cos(3.14159 * l / radius));
-        gl_FragColor = vec4(h, vel, 0., 1.);
-      }`
+    fragmentShader: SIM_FRAG
   });
   const simScene = new THREE.Scene(); simScene.add(new THREE.Mesh(quad, simMat));
   const viewMat = new THREE.ShaderMaterial({
@@ -755,7 +782,7 @@ const liquidTick = (() => {
   }
   let splash = null;
   splashAt = (x, y, s = .5) => { splash = { u: x / innerWidth, v: 1 - y / innerHeight, s }; };
-  addEventListener('pointerdown', e => { if (!e.target.closest('a, button, summary, [data-no-splash], [data-polish]')) splashAt(e.clientX, e.clientY, .4); });
+  addEventListener('pointerdown', e => { if (!e.target.closest('a, button, summary, [data-no-splash], [data-stage]')) splashAt(e.clientX, e.clientY, .4); });
   addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight, false); makeTargets(); });
   let last = null, drip = 0;
   return (dt, t) => {
@@ -781,7 +808,7 @@ let lastT = performance.now();
 function loop(now) {
   const dt = Math.min((now - lastT) / 1000, .05); lastT = now;
   P.vx = P.x - P.px; P.vy = P.y - P.py; P.px = P.x; P.py = P.y;
-  updateCursor(); updateMagnets(); updateTorch(); updateMarquee(dt); updateCarousel(); updatePolish(dt, now); updateLoader(dt, now);
+  updateCursor(); updateMagnets(); updateTorch(); updateMarquee(dt); updateCarousel(); stageTick(dt, now / 1000); updateLoader(dt, now);
   liquidTick(dt, now / 1000);
   P.moved = false;
   requestAnimationFrame(loop);
