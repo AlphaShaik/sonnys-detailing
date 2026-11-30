@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sonny's Detailing | Premium Mobile Car Detailing, Cape Town</title>
+<meta name="description" content="Cape Town's premier mobile car wash & detailing. Showroom-quality results at your doorstep. Exclusively by appointment. WhatsApp 079 501 5820." />
+<meta name="theme-color" content="#0A0A0B" />
+<link rel="icon" href="assets/logo.jpg" />
+<script>
+  (function () { var seen = false; try { seen = sessionStorage.getItem('sd-intro') === '1'; } catch (e) {}
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.documentElement.classList.add(seen || reduce ? 'no-loader' : 'is-locked'); })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Manrope:wght@400;500;700;800&family=Yellowtail&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #0A0A0B; --ink-2: #141416; --ink-3: #1c1c1f;
+    --gold: #E8B931; --gold-hi: #FFE08A; --gold-lo: #9A7414;
+    --paper: #F4F1EA; --muted: rgba(244,241,234,.62); --line: rgba(244,241,234,.1);
+    --ease: cubic-bezier(.2,.8,.2,1); --gutter: clamp(16px, 4vw, 56px);
+    --display: "Barlow Condensed", Impact, sans-serif; --script: Yellowtail, cursive; --body: Manrope, system-ui, sans-serif;
+    --cx: 50vw; --cy: 30vh;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--ink); scroll-behavior: smooth; }
+  body { font-family: var(--body); color: var(--paper); background: var(--ink); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  @media (pointer: fine) { html, body, a, button, summary { cursor: none; } }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; }
+  img { display: block; max-width: 100%; }
+  ::selection { background: var(--gold); color: var(--ink); }
+
+  #liquid { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; }
+  .hex { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: .55;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%23E8B931' stroke-opacity='.55' stroke-width='1'/%3E%3Cpath d='M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34' fill='none' stroke='%23E8B931' stroke-opacity='.55' stroke-width='1'/%3E%3C/svg%3E");
+    -webkit-mask: radial-gradient(300px circle at var(--cx) var(--cy), #000, transparent 72%);
+            mask: radial-gradient(300px circle at var(--cx) var(--cy), #000, transparent 72%); }
+  @media (pointer: coarse) { .hex { opacity: .28; } }
+
+  /* bubble loader */
+  html.is-locked, html.is-locked body { overflow: hidden; }
+  html.no-loader #loader { display: none; }
+  #loader { --r: 0px; position: fixed; inset: 0; z-index: 900; overflow: hidden; display: grid; place-items: center;
+    background: radial-gradient(70% 60% at 50% 45%, #17150f, var(--ink) 70%);
+    -webkit-mask: radial-gradient(circle at 50% 50%, transparent var(--r), #000 calc(var(--r) + 1px));
+            mask: radial-gradient(circle at 50% 50%, transparent var(--r), #000 calc(var(--r) + 1px)); }
+  .bub { position: absolute; bottom: -90px; left: var(--x); width: var(--s); height: var(--s); pointer-events: none;
+    animation: rise var(--d) linear var(--dl) infinite; }
+  .bub i { display: block; width: 100%; height: 100%; border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.7), rgba(255,255,255,.1) 18%, transparent 34%),
+                radial-gradient(circle at 50% 50%, transparent 56%, rgba(232,185,49,.14) 72%, rgba(255,240,200,.32) 100%);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.1);
+    animation: sway calc(var(--d) * .45) ease-in-out var(--dl) infinite alternate;
+    transition: transform .45s var(--ease), opacity .45s; }
+  @keyframes rise { 0% { transform: translateY(0); opacity: 0; } 8% { opacity: var(--o); } 85% { opacity: var(--o); } 100% { transform: translateY(calc(-100vh - 140px)); opacity: 0; } }
+  @keyframes sway { from { translate: calc(var(--w) * -1) 0; } to { translate: var(--w) 0; } }
+  .core { position: relative; z-index: 2; width: 230px; height: 230px; display: grid; place-items: center; text-align: center;
+    transition: transform .4s cubic-bezier(.3,1.6,.5,1), opacity .35s; }
+  .core::before { content: ""; position: absolute; inset: 0; border-radius: 50%;
+    background: radial-gradient(circle at 30% 26%, rgba(255,255,255,.42), rgba(255,255,255,.05) 14%, transparent 28%),
+                radial-gradient(circle at 50% 50%, rgba(232,185,49,.04) 52%, rgba(232,185,49,.16) 74%, rgba(255,236,190,.42) 100%);
+    box-shadow: 0 0 60px -10px rgba(232,185,49,.35), inset 0 0 0 1px rgba(255,255,255,.12);
+    animation: wobble 3.2s ease-in-out infinite; }
+  @keyframes wobble { 0%,100% { border-radius: 50%; scale: 1; } 33% { border-radius: 52% 48% 50% 50% / 48% 52% 48% 52%; scale: 1.02 .98; } 66% { border-radius: 48% 52% 51% 49% / 52% 48% 52% 48%; scale: .985 1.015; } }
+  .core .mark { position: relative; translate: 0 -6px; }
+  .core .mark-s { font-size: 40px; } .core .mark-d { font-size: 32px; }
+  .core small { position: absolute; bottom: 54px; left: 0; right: 0; font: 700 10px/1 var(--body); letter-spacing: .26em; text-transform: uppercase; color: var(--muted); }
+  .core small b { display: inline-block; width: 4px; height: 4px; margin: 0 3px; border-radius: 50%; background: var(--gold); vertical-align: middle; animation: dotp 1s ease-in-out infinite; }
+  .core small b:nth-child(2) { animation-delay: .15s; } .core small b:nth-child(3) { animation-delay: .3s; }
+  @keyframes dotp { 0%,100% { opacity: .25; translate: 0 0; } 50% { opacity: 1; translate: 0 -3px; } }
+  #loader.is-pop .core { transform: scale(1.22); opacity: 0; }
+  #loader.is-pop .bub i { transform: scale(1.7); opacity: 0; }
+  .skip { position: absolute; right: 20px; bottom: 20px; z-index: 3; font: 700 12px/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
+    padding: 11px 16px; border: 1px solid var(--line); border-radius: 999px; transition: color .3s, border-color .3s; }
+  .skip:hover { color: var(--gold); border-color: var(--gold); }
+  main, header, footer { position: relative; z-index: 2; }
+
+  /* cursor */
+  .c-dot, .c-ring { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; border-radius: 50%; transform: translate3d(-100px,-100px,0); }
+  .c-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--gold); }
+  .c-ring { width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 1.5px solid var(--gold); display: grid; place-items: center;
+    transition: width .4s var(--ease), height .4s var(--ease), margin .4s var(--ease), background .3s, border-color .3s; }
+  .c-ring span { font: 700 11px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); opacity: 0; transition: opacity .2s; }
+  .c-ring.is-hover { width: 58px; height: 58px; margin: -29px 0 0 -29px; background: rgba(232,185,49,.12); }
+  .c-ring.is-label { width: 84px; height: 84px; margin: -42px 0 0 -42px; background: var(--gold); }
+  .c-ring.is-label span { opacity: 1; }
+  .c-ring.is-pad { width: 110px; height: 110px; margin: -55px 0 0 -55px; background: rgba(232,185,49,.08); border-style: dashed; }
+  .c-ring.is-pad span { opacity: 1; color: var(--gold); }
+  .c-ring.is-down { width: 30px; height: 30px; margin: -15px 0 0 -15px; }
+  .c-ring.is-pad.is-down { width: 96px; height: 96px; margin: -48px 0 0 -48px; }
+  @media (pointer: coarse) { .c-dot, .c-ring { display: none; } }
+
+  /* header */
+  .hdr { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    padding: 16px var(--gutter); transition: background .4s, backdrop-filter .4s, padding .4s, border-color .4s; border-bottom: 1px solid transparent; }
+  .hdr.is-scrolled { background: rgba(10,10,11,.72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); padding-block: 10px; border-color: var(--line); }
+  .mark { display: inline-grid; line-height: .8; }
+  .mark-s { font: 400 30px/1 var(--script); color: var(--gold); margin-left: 4px; translate: 0 6px; }
+  .mark-d { font: italic 800 24px/1 var(--display); letter-spacing: .02em; color: var(--paper); }
+  .nav { display: flex; gap: 30px; font-size: 14px; font-weight: 500; color: var(--muted); }
+  .nav a { position: relative; transition: color .3s; }
+  .nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: right; transition: transform .4s var(--ease); }
+  .nav a:hover { color: var(--paper); } .nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+  @media (max-width: 860px) { .nav { display: none; } }
+
+  /* buttons */
+  .magnetic { display: inline-block; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; border-radius: 999px; font-weight: 700; font-size: 15px; white-space: nowrap; transition: background .3s, color .3s, border-color .3s, box-shadow .3s; }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .btn-gold { background: linear-gradient(180deg, var(--gold-hi), var(--gold) 45%, #c99a1e); color: var(--ink); box-shadow: 0 10px 30px -10px rgba(232,185,49,.6), inset 0 1px 0 rgba(255,255,255,.5); }
+  .btn-gold:hover { box-shadow: 0 16px 40px -10px rgba(232,185,49,.8), inset 0 1px 0 rgba(255,255,255,.5); }
+  .btn-ghost { border: 1px solid rgba(244,241,234,.28); color: var(--paper); }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+  .btn-sm { padding: 11px 18px; font-size: 14px; }
+
+  /* layout */
+  section { padding: clamp(80px, 11vw, 150px) var(--gutter); max-width: 1320px; margin: 0 auto; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 700 13px/1 var(--body); letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+  .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--gold); }
+  h2 { font: italic 800 clamp(44px, 6.4vw, 92px)/.92 var(--display); text-transform: uppercase; letter-spacing: -.01em; color: var(--paper); margin: 18px 0 0; }
+  h2 .script { font: 400 .62em/1 var(--script); color: var(--gold); text-transform: none; letter-spacing: 0; padding-right: .08em; }
+  .lede { max-width: 540px; color: var(--muted); font-size: clamp(16px, 1.3vw, 18px); }
+
+  /* reveal */
+  .reveal { opacity: 0; translate: 0 40px; transition: opacity 1s var(--ease), translate 1s var(--ease), transform .5s var(--ease); }
+  .reveal.is-in { opacity: 1; translate: 0 0; }
+  .d1 { transition-delay: .08s; } .d2 { transition-delay: .16s; } .d3 { transition-delay: .24s; }
+  @media (prefers-reduced-motion: reduce) { .reveal { translate: none; } html { scroll-behavior: auto; } }
+
+  /* hero */
+  .hero { min-height: 100svh; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: clamp(28px, 5vw, 72px); padding-top: 120px; padding-bottom: 70px; }
+  .hero h1 { font: italic 800 clamp(56px, 8.6vw, 132px)/.86 var(--display); text-transform: uppercase; letter-spacing: -.015em; margin: 22px 0 26px; }
+  .big { --sx: 50%; background: linear-gradient(100deg, var(--paper) 0%, var(--paper) calc(var(--sx) - 22%), var(--gold-hi) calc(var(--sx) - 6%), #fff var(--sx), var(--gold-hi) calc(var(--sx) + 6%), var(--paper) calc(var(--sx) + 22%), var(--paper) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+  .rotator { display: inline-grid; vertical-align: bottom; overflow: hidden; transition: width .8s var(--ease); color: var(--gold); padding-bottom: .04em; }
+  .rotator b { grid-area: 1/1; justify-self: start; white-space: nowrap; font-weight: inherit; transform: translateY(110%); transition: transform .8s var(--ease); padding-right: .08em; }
+  .rotator b.is-on { transform: none; } .rotator b.is-out { transform: translateY(-110%); }
+  .hero .row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+  .ticks { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 34px; font-size: 14px; color: var(--muted); }
+  .ticks span { display: inline-flex; align-items: center; gap: 8px; }
+  .ticks span::before { content: ""; width: 7px; height: 7px; rotate: 45deg; background: var(--gold); }
+
+  /* polish */
+  .polish { position: relative; border-radius: 26px; overflow: hidden; aspect-ratio: 4/3.2; background: var(--ink-2); border: 1px solid var(--line);
+    box-shadow: 0 40px 80px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(232,185,49,.08); isolation: isolate; touch-action: pan-y; }
+  .polish img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(.9) contrast(.58) brightness(.62) sepia(.25) blur(1.4px); transform: scale(1.02); }
+  .polish::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: screen; opacity: .8;
+    background: repeating-radial-gradient(circle at 62% 38%, rgba(255,255,255,.07) 0 1px, transparent 1px 5px),
+                repeating-radial-gradient(circle at 18% 78%, rgba(255,255,255,.05) 0 1px, transparent 1px 7px),
+                linear-gradient(180deg, rgba(200,190,170,.12), rgba(120,110,90,.18)); }
+  .polish canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; }
+  .polish .tag { position: absolute; z-index: 3; left: 16px; right: 16px; bottom: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; pointer-events: none;
+    font: 700 12px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; }
+  .polish .tag > span { padding: 10px 14px; border-radius: 999px; background: rgba(10,10,11,.66); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid var(--line); }
+  .polish .tag b { color: var(--gold); font-weight: 800; }
+  .polish .hint { position: absolute; z-index: 3; top: 16px; left: 16px; font: 700 12px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--ink);
+    background: var(--gold); padding: 9px 13px; border-radius: 999px; pointer-events: none; transition: opacity .5s; }
+  .polish.is-touched .hint { opacity: 0; }
+
+  /* marquee */
+  .marquee { position: relative; z-index: 2; overflow: hidden; padding: 30px 0; border-block: 1px solid var(--line); background: rgba(10,10,11,.35); }
+  .marquee-track { display: flex; width: max-content; will-change: transform; }
+  .marquee-track span { font: italic 800 clamp(40px, 6vw, 84px)/1 var(--display); text-transform: uppercase; padding: 0 28px; color: transparent; -webkit-text-stroke: 1.2px rgba(244,241,234,.55); transition: color .3s, -webkit-text-stroke-color .3s; white-space: nowrap; }
+  .marquee-track span:hover { color: var(--gold); -webkit-text-stroke-color: var(--gold); }
+  .marquee-track i { font-style: normal; color: var(--gold); font-size: clamp(22px, 3vw, 38px); align-self: center; }
+
+  /* stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; padding-top: clamp(60px, 8vw, 110px); padding-bottom: 0; }
+  .stat { padding: 8px 24px; border-left: 1px solid var(--line); }
+  .stat:first-child { border-left: 0; padding-left: 0; }
+  .stat strong { display: block; font: italic 800 clamp(54px, 7vw, 96px)/.9 var(--display); color: var(--gold); }
+  .stat span { display: block; margin-top: 10px; font-size: 14px; color: var(--muted); max-width: 190px; }
+  @media (max-width: 760px) { .stats { grid-template-columns: 1fr 1fr; row-gap: 34px; } .stat:nth-child(3) { border-left: 0; padding-left: 0; } }
+
+  /* services */
+  .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; flex-wrap: wrap; margin-bottom: 54px; }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  @media (max-width: 1100px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .cards { grid-template-columns: 1fr; } }
+  .tilt { --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%; position: relative; display: flex; flex-direction: column; min-height: 290px; padding: 28px; border-radius: 22px; border: 1px solid var(--line);
+    background: linear-gradient(160deg, rgba(28,28,31,.82), rgba(14,14,16,.82)); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)); transition: opacity 1s var(--ease), translate 1s var(--ease), transform .5s var(--ease), border-color .3s; }
+  .tilt::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+    background: radial-gradient(340px circle at var(--mx) var(--my), rgba(232,185,49,.16), transparent 60%); }
+  .tilt:hover { border-color: rgba(232,185,49,.35); } .tilt:hover::before { opacity: 1; }
+  .tilt.reveal.is-tilting, .tilt.is-tilting { transition: opacity 1s var(--ease), translate 1s var(--ease), transform .12s linear, border-color .3s; }
+  .tilt .num { font: italic 800 20px/1 var(--display); color: var(--gold); letter-spacing: .04em; }
+  .tilt h3 { font: italic 800 34px/.95 var(--display); text-transform: uppercase; margin: auto 0 12px; padding-top: 40px; }
+  .tilt p { color: var(--muted); font-size: 15px; }
+  .tilt .go { margin-top: 20px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); display: inline-flex; gap: 8px; align-items: center; }
+  .tilt .go::after { content: "→"; transition: translate .4s var(--ease); }
+  .tilt:hover .go::after { translate: 6px 0; }
+  .tilt.feature { background: linear-gradient(150deg, #f7d774, var(--gold) 40%, #b8891a); color: var(--ink); border-color: transparent; }
+  .tilt.feature h3, .tilt.feature .num { color: var(--ink); } .tilt.feature p { color: rgba(10,10,11,.75); } .tilt.feature .go { color: var(--ink); }
+  .tilt.feature::before { background: radial-gradient(340px circle at var(--mx) var(--my), rgba(255,255,255,.45), transparent 60%); }
+
+  /* inside & out */
+  .split { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(30px, 6vw, 90px); align-items: center; }
+  .split ul { list-style: none; margin-top: 36px; display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .split li { display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .split li b { font: italic 800 22px/1.2 var(--display); color: var(--gold); }
+  .split li strong { display: block; font: italic 800 26px/1.1 var(--display); text-transform: uppercase; }
+  .split li span { color: var(--muted); font-size: 15px; }
+  .duo { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .duo .shot { border-radius: 22px; overflow: hidden; aspect-ratio: 9/14; border: 1px solid var(--line); padding: 0; min-height: 0; background: var(--ink-2); }
+  .duo .shot img { width: 100%; height: 100%; object-fit: cover; transition: scale .8s var(--ease); }
+  .duo .shot:hover img { scale: 1.05; }
+  .duo .shot:nth-child(2) { margin-top: 70px; }
+  .duo .stamp { position: absolute; left: 50%; top: 50%; z-index: 3; translate: -50% -50%; width: 128px; height: 128px; border-radius: 50%; display: grid; place-items: center; pointer-events: none;
+    background: var(--ink); border: 1px solid rgba(232,185,49,.4); box-shadow: 0 20px 40px -10px rgba(0,0,0,.8); }
+  .duo .stamp svg { position: absolute; inset: 0; animation: spin 18s linear infinite; }
+  .duo .stamp em { font: 400 30px/1 var(--script); color: var(--gold); }
+  @keyframes spin { to { rotate: 360deg; } }
+  @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+
+  /* process */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 54px; counter-reset: s; }
+  .step { position: relative; padding: 34px 28px 30px; border-radius: 22px; border: 1px solid var(--line); background: rgba(20,20,22,.6); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); overflow: hidden; }
+  .step::after { counter-increment: s; content: "0" counter(s); position: absolute; right: 14px; top: -14px; font: italic 800 130px/1 var(--display); color: rgba(232,185,49,.08); }
+  .step .ico { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: rgba(232,185,49,.12); color: var(--gold); margin-bottom: 26px; }
+  .step .ico svg { width: 26px; height: 26px; }
+  .step h3 { font: italic 800 30px/1 var(--display); text-transform: uppercase; margin-bottom: 10px; }
+  .step p { color: var(--muted); font-size: 15px; }
+  .step a { color: var(--gold); font-weight: 700; }
+  @media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+
+  /* work carousel */
+  .work { max-width: none; padding-left: 0; padding-right: 0; }
+  .work .sec-head { max-width: 1320px; margin: 0 auto 44px; padding: 0 var(--gutter); }
+  .viewport { overflow: hidden; touch-action: pan-y; padding: 10px 0 20px; user-select: none; -webkit-user-select: none; }
+  .track { display: flex; gap: 16px; width: max-content; padding-left: max(var(--gutter), calc((100vw - 1320px) / 2 + var(--gutter))); will-change: transform; }
+  .track figure { position: relative; height: clamp(300px, 38vw, 460px); border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: var(--ink-2); flex: none; }
+  .track figure img { height: 100%; width: auto; object-fit: cover; pointer-events: none; transition: scale .9s var(--ease); }
+  .track figure:hover img { scale: 1.04; }
+  .track figcaption { position: absolute; left: 14px; bottom: 14px; padding: 8px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    background: rgba(10,10,11,.7); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid var(--line); }
+  .drag-hint { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; }
+  .drag-hint .bar { width: 120px; height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
+  .drag-hint .bar i { display: block; height: 100%; width: 30%; background: var(--gold); }
+
+  /* faq */
+  .faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(30px, 6vw, 90px); }
+  @media (max-width: 900px) { .faq-grid { grid-template-columns: 1fr; } }
+  details { border-bottom: 1px solid var(--line); }
+  details:first-child { border-top: 1px solid var(--line); }
+  summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 24px 0; font: italic 800 clamp(24px, 2.4vw, 32px)/1.05 var(--display); text-transform: uppercase; }
+  summary::-webkit-details-marker { display: none; }
+  summary i { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: rotate .4s var(--ease), background .3s, border-color .3s; font-style: normal; color: var(--gold); font-family: var(--body); font-size: 20px; }
+  details[open] summary i { rotate: 45deg; background: var(--gold); color: var(--ink); border-color: var(--gold); }
+  details p { color: var(--muted); padding: 0 50px 26px 0; max-width: 640px; }
+
+  /* cta */
+  .cta { text-align: center; padding-top: clamp(60px, 8vw, 120px); }
+  .cta .eyebrow::after { content: ""; width: 28px; height: 1px; background: var(--gold); }
+  .cta h2 { font-size: clamp(56px, 11vw, 170px); margin: 20px 0 26px; }
+  .cta .lede { margin: 0 auto 38px; }
+  .cta .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+  .phone { display: block; margin-top: 30px; font: italic 800 clamp(30px, 4vw, 48px)/1 var(--display); color: var(--gold); letter-spacing: .02em; }
+
+  footer { border-top: 1px solid var(--line); padding: 40px var(--gutter) 30px; max-width: 1320px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; color: var(--muted); font-size: 14px; }
+  footer .links { display: flex; gap: 22px; flex-wrap: wrap; }
+  footer .links a:hover { color: var(--gold); }
+
+  .float-wa { position: fixed; right: 16px; bottom: 16px; z-index: 60; display: none; width: 58px; height: 58px; border-radius: 50%; place-items: center; background: var(--gold); color: var(--ink); box-shadow: 0 12px 30px -8px rgba(232,185,49,.7); }
+  .float-wa svg { width: 28px; height: 28px; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 110px; }
+    .hdr .btn-sm { display: none; }
+    .float-wa { display: grid; }
+  }
+  @media (max-width: 480px) {
+    .hero .row .magnetic, .hero .row .btn, .cta .row .magnetic, .cta .row .btn { width: 100%; justify-content: center; }
+    .duo .stamp { width: 100px; height: 100px; } .duo .stamp em { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="liquid" aria-hidden="true"></canvas>
+<div class="hex" aria-hidden="true"></div>
+<div id="loader" role="status" aria-label="Loading Sonny's Detailing">
+  <div id="bubbles" aria-hidden="true"></div>
+  <div class="core"><span class="mark"><span class="mark-s">Sonny's</span><span class="mark-d">DETAILING</span></span><small>Foaming up<b></b><b></b><b></b></small></div>
+  <button class="skip" id="skip" type="button">Skip</button>
+</div>
+<div class="c-dot"></div><div class="c-ring"><span></span></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2Zm5.8 14.03c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34h.52c.17 0 .39-.06.61.47.24.55.79 1.89.86 2.03.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.33Z"/></symbol>
+  <symbol id="ig" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Z"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></symbol>
+</svg>
+
+<header class="hdr" id="hdr">
+  <a class="mark" href="#top" aria-label="Sonny's Detailing home"><span class="mark-s">Sonny's</span><span class="mark-d">DETAILING</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#services">Services</a><a href="#inside-out">Inside &amp; out</a><a href="#how">How it works</a><a href="#work">Work</a><a href="#faq">FAQ</a>
+  </nav>
+  <span class="magnetic" data-magnetic><a class="btn btn-gold btn-sm" href="https://wa.me/27795015820" target="_blank" rel="noopener" data-cursor="Chat"><svg><use href="#wa"/></svg>WhatsApp us</a></span>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <span class="eyebrow reveal">Cape Town · Premium mobile car detailing</span>
+      <h1 class="reveal d1"><span class="big">Showroom shine,</span><br><span class="rotator" id="rot"><b class="is-on">inside &amp; out.</b><b>at your door.</b><b>by appointment.</b></span></h1>
+      <p class="lede reveal d2">Cape Town's premier mobile car wash &amp; detailing. We deliver showroom-quality results at your doorstep. Luxury care. Impeccable standards.</p>
+      <div class="row reveal d3">
+        <span class="magnetic" data-magnetic><a class="btn btn-gold" href="https://wa.me/27795015820?text=Hi%20Sonny%2C%20I'd%20like%20to%20book%20a%20detail." target="_blank" rel="noopener" data-cursor="Book"><svg><use href="#wa"/></svg>Book on WhatsApp</a></span>
+        <span class="magnetic" data-magnetic><a class="btn btn-ghost" href="#services">Explore services ↓</a></span>
+      </div>
+      <div class="ticks reveal d3"><span>We come to you</span><span>Exclusively by appointment</span><span>Inside &amp; out</span></div>
+    </div>
+    <div class="polish reveal d2" data-polish data-demo data-cursor-pad="Polish">
+      <img src="assets/p02.jpg" alt="Classic VW Golf 16V with a Sonny's Detailing plate, freshly detailed" />
+      <canvas aria-hidden="true"></canvas>
+      <span class="hint">Move to polish</span>
+      <div class="tag"><span>Before → <b>After</b></span><span>Shine <b data-shine>0%</b></span></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" id="mq" data-cursor="Steer">
+    <div class="marquee-track" id="mt">
+      <span>Mobile Car Wash</span><i>✦</i><span>Interior Detailing</span><i>✦</i><span>Paint Correction</span><i>✦</i><span>Paint Enhancement</span><i>✦</i><span>Ceramic Coating</span><i>✦</i><span>Headlight Restoration</span><i>✦</i><span>Maintenance Washes</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <section class="stats" aria-label="At a glance">
+    <div class="stat reveal"><strong data-count="7">0</strong><span>Detailing services under one name</span></div>
+    <div class="stat reveal d1"><strong data-count="100" data-suffix="%">0</strong><span>Mobile. We bring the shine to you</span></div>
+    <div class="stat reveal d2"><strong data-count="0">0</strong><span>Trips to the car wash for you</span></div>
+    <div class="stat reveal d3"><strong data-count="1">0</strong><span>WhatsApp message to book</span></div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="sec-head">
+      <div><span class="eyebrow reveal">Services</span><h2 class="reveal d1">Every detail, <span class="script">covered.</span></h2></div>
+      <p class="lede reveal d2">From a maintenance wash to full paint correction and ceramic protection. Every job is quoted for your car, so tap any service to ask.</p>
+    </div>
+    <div class="cards">
+      <a class="tilt reveal" href="https://wa.me/27795015820?text=Hi%20Sonny%2C%20I'd%20like%20a%20quote%20for%20a%20Mobile%20Car%20Wash." target="_blank" rel="noopener" data-cursor="Quote"><span class="num">01</span><h3>Mobile Car Wash</h3><p>A careful hand wash and dry, done right where your car is parked.</p><span class="go">Get a quote</span></a>
+      <a class="tilt reveal d1" href="https://wa.me/27795015820?text=Hi%20Sonny%2C%20I'd%20like%20a%20quote%20for%20Interior%20Detailing." target="_blank" rel="noopener" data-cursor="Quote"><span class="num">02</span><h3>Interior Detailing</h3><p>Seats, carpets, dash and trims deep-cleaned and refreshed.</p><span class="go">Get a quote</span></a>
+      <a class="tilt reveal d2" href="https://wa.me/27795015820?text=Hi%20Sonny%2C%20I'd%20like%20a%20quote%20for%20Paint%20Correction." target="_blank" rel="noopener" data-cursor="Quote"><span class="num">03</span><h3>Paint Correction</h3><p>Machine polishing to take out swirls, light scratches and haze.</p><span class="go">Get a quote</span></a>
+      <a class="tilt reveal d3" href="https://wa.me/27795015820?text=Hi%20Sonny%2C%20I'd%20like%20a%20quote%20for%20Paint%20Enhancement." target="_blank" rel="noopener" data-cursor="Quote"><span class="num">04</span><h3>Paint Enhancement</h3><p>A gloss-boosting polish for paint that needs life brought back.</p><span class="go">Get a quote</span></a>
+      <a class="tilt reveal" href="https://wa.me/27795015820?text=Hi%20Sonny%2C%20I'd%20like%20a%20quote%20for%20a%20Ceramic%20Coating." target="_blank" rel="noopener" data-cursor="Quote"><span class="num">05</span><h3>Ceramic Coating</h3><p>Long-lasting protection with deep gloss and water that beads straight off.</p><span class="go">Get a quote</span></a>
+      <a class="tilt reveal d1" href="https://wa.me/27795015820?text=Hi%20Sonny%2C%20I'd%20like%20a%20quote%20for%20Headlight%20Restoration." target="_blank" rel="noopener" data-cursor="Quote"><span class="num">06</span><h3>Headlight Restoration</h3><p>Cloudy, yellowed lenses brought back to clear.</p><span class="go">Get a quote</span></a>
+      <a class="tilt reveal d2" href="https://wa.me/27795015820?text=Hi%20Sonny%2C%20I'd%20like%20a%20quote%20for%20Maintenance%20Washes." target="_blank" rel="noopener" data-cursor="Quote"><span class="num">07</span><h3>Maintenance Washes</h3><p>Regular, careful washes that keep the finish at its best.</p><span class="go">Get a quote</span></a>
+      <a class="tilt feature reveal d3" href="https://wa.me/27795015820?text=Hi%20Sonny%2C%20I'm%20not%20sure%20which%20service%20I%20need.%20Here%20are%20some%20photos%3A" target="_blank" rel="noopener" data-cursor="Ask"><span class="num">✦</span><h3>Not sure what you need?</h3><p>Send a few photos of your car on WhatsApp and Sonny will recommend the right service.</p><span class="go">Send photos</span></a>
+    </div>
+  </section>
+
+  <!-- INSIDE & OUT -->
+  <section id="inside-out">
+    <div class="split">
+      <div>
+        <span class="eyebrow reveal">The standard</span>
+        <h2 class="reveal d1">Luxury care. <span class="script">Impeccable</span> standards.</h2>
+        <ul>
+          <li class="reveal"><b>01</b><div><strong>We come to you</strong><span>Home or work, the detail happens at your doorstep. No queues, no lost afternoon.</span></div></li>
+          <li class="reveal d1"><b>02</b><div><strong>Exclusively by appointment</strong><span>Your car gets a booked slot and full attention, not a conveyor belt.</span></div></li>
+          <li class="reveal d2"><b>03</b><div><strong>Inside &amp; out</strong><span>Paint, glass, wheels and cabin. Showroom shine on every surface.</span></div></li>
+        </ul>
+      </div>
+      <div class="duo">
+        <div class="shot tilt reveal" data-cursor="Detail"><img src="assets/p08.jpg" alt="Machine polishing a grey bonnet with a yellow pad" loading="lazy" /></div>
+        <div class="shot tilt reveal d2" data-cursor="Detail"><img src="assets/p06.jpg" alt="Polishing the boot of a white BMW M140i" loading="lazy" /></div>
+        <div class="stamp" aria-hidden="true">
+          <svg viewBox="0 0 128 128"><defs><path id="circ" d="M64,64 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs><text font-family="Manrope" font-weight="700" font-size="10.4" letter-spacing="3.1" fill="#E8B931"><textPath href="#circ">SHOWROOM SHINE · INSIDE &amp; OUT · </textPath></text></svg>
+          <em>Sonny's</em>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <span class="eyebrow reveal">How it works</span>
+    <h2 class="reveal d1">Three steps to <span class="script">shine.</span></h2>
+    <div class="steps">
+      <div class="step tilt reveal"><div class="ico"><svg><use href="#wa"/></svg></div><h3>Message Sonny</h3><p>WhatsApp <a href="https://wa.me/27795015820" target="_blank" rel="noopener">079 501 5820</a> with your car, your area and the service you're after.</p></div>
+      <div class="step tilt reveal d1"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><h3>We come to you</h3><p>Pick a time that suits you. Sonny arrives at your doorstep ready to work.</p></div>
+      <div class="step tilt reveal d2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8Z"/></svg></div><h3>Showroom shine</h3><p>Step outside to a car that looks like it just left the showroom, inside and out.</p></div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="work" id="work">
+    <div class="sec-head">
+      <div><span class="eyebrow reveal">Recent work</span><h2 class="reveal d1">Fresh off <span class="script">the pad.</span></h2></div>
+      <div class="drag-hint reveal d2"><span>Drag to explore</span><span class="bar"><i id="dragbar"></i></span></div>
+    </div>
+    <div class="viewport" id="view" data-cursor="Drag" data-no-splash>
+      <div class="track" id="track">
+        <figure><img src="assets/p02.jpg" alt="White VW Golf 16V, front" draggable="false" loading="lazy" /><figcaption>VW Golf 16V</figcaption></figure>
+        <figure><img src="assets/p07.jpg" alt="Grey VW Caddy after a detail" draggable="false" loading="lazy" /><figcaption>VW Caddy</figcaption></figure>
+        <figure><img src="assets/p08.jpg" alt="Polishing a bonnet" draggable="false" loading="lazy" /><figcaption>Paint enhancement</figcaption></figure>
+        <figure><img src="assets/p10.jpg" alt="Lowered white VW Golf Sportsvan" draggable="false" loading="lazy" /><figcaption>VW Golf Sportsvan</figcaption></figure>
+        <figure><img src="assets/p05.jpg" alt="White Mitsubishi sedan with black wheels" draggable="false" loading="lazy" /><figcaption>Mitsubishi</figcaption></figure>
+        <figure><img src="assets/p04.jpg" alt="Red classic VW Golf" draggable="false" loading="lazy" /><figcaption>Classic Golf</figcaption></figure>
+        <figure><img src="assets/p11.jpg" alt="Machine polishing beside a VW tail light" draggable="false" loading="lazy" /><figcaption>Machine polish</figcaption></figure>
+        <figure><img src="assets/p12.jpg" alt="White VW Golf GTI, rear three-quarter" draggable="false" loading="lazy" /><figcaption>VW Golf GTI</figcaption></figure>
+        <figure><img src="assets/p06.jpg" alt="Polishing a BMW M140i boot lid" draggable="false" loading="lazy" /><figcaption>BMW M140i</figcaption></figure>
+        <figure><img src="assets/p09.jpg" alt="White VW Golf Sportsvan, rear three-quarter" draggable="false" loading="lazy" /><figcaption>Showroom shine</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="faq-grid">
+      <div><span class="eyebrow reveal">FAQ</span><h2 class="reveal d1">Good <span class="script">questions.</span></h2>
+        <p class="lede reveal d2" style="margin-top:22px">Anything else? Sonny is one WhatsApp away.</p></div>
+      <div class="reveal d1">
+        <details data-cursor="Open"><summary>Do you really come to me?<i>+</i></summary><p>Yes. Sonny's Detailing is fully mobile across Cape Town. Send your suburb on WhatsApp to confirm a slot in your area.</p></details>
+        <details data-cursor="Open"><summary>How do I book?<i>+</i></summary><p>WhatsApp 079 501 5820 with your car, the service you want and when suits you. All work is exclusively by appointment.</p></details>
+        <details data-cursor="Open"><summary>How much does a detail cost?<i>+</i></summary><p>Every car is different, so pricing depends on the vehicle and the service. Send a message, ideally with a few photos, for a quote.</p></details>
+        <details data-cursor="Open"><summary>Correction, enhancement or coating?<i>+</i></summary><p>Paint correction removes swirls and light scratches. Paint enhancement is a lighter polish that boosts gloss. A ceramic coating protects the finish afterwards. Not sure? Send photos and Sonny will advise.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <span class="eyebrow reveal">Book your detail</span>
+    <h2 class="reveal d1"><span class="big">Ready to</span> <span class="script">shine?</span></h2>
+    <p class="lede reveal d2">Premium mobile car detailing, wherever you are in Cape Town. Showroom shine, inside &amp; out.</p>
+    <div class="row reveal d3">
+      <span class="magnetic" data-magnetic><a class="btn btn-gold" href="https://wa.me/27795015820?text=Hi%20Sonny%2C%20I'd%20like%20to%20book%20a%20detail." target="_blank" rel="noopener" data-cursor="Book"><svg><use href="#wa"/></svg>Book on WhatsApp</a></span>
+      <span class="magnetic" data-magnetic><a class="btn btn-ghost" href="https://www.instagram.com/sonnys_detailing/" target="_blank" rel="noopener" data-cursor="Follow"><svg><use href="#ig"/></svg>@sonnys_detailing</a></span>
+    </div>
+    <a class="phone reveal" href="tel:+27795015820">079 501 5820</a>
+  </section>
+</main>
+
+<footer>
+  <a class="mark" href="#top" aria-label="Back to top"><span class="mark-s">Sonny's</span><span class="mark-d">DETAILING</span></a>
+  <div class="links"><a href="#services">Services</a><a href="#how">How it works</a><a href="#work">Work</a><a href="https://www.instagram.com/sonnys_detailing/" target="_blank" rel="noopener">Instagram</a><a href="tel:+27795015820">079 501 5820</a></div>
+  <span>📍 Cape Town · © 2026 Sonny's Detailing</span>
+</footer>
+
+<a class="float-wa" href="https://wa.me/27795015820" target="_blank" rel="noopener" aria-label="WhatsApp Sonny's Detailing"><svg><use href="#wa"/></svg></a>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+const fine = matchMedia('(pointer: fine)').matches;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root = document.documentElement;
+
+/* pointer */
+const P = { x: innerWidth/2, y: innerHeight*.4, px: innerWidth/2, py: innerHeight*.4, vx: 0, vy: 0, moved: false };
+const setP = (x, y) => { P.x = x; P.y = y; P.moved = true; };
+addEventListener('pointermove', e => setP(e.clientX, e.clientY), { passive: true });
+addEventListener('touchmove', e => { const t = e.touches[0]; if (t) setP(t.clientX, t.clientY); }, { passive: true });
+
+/* header */
+const hdr = document.getElementById('hdr');
+const onScroll = () => hdr.classList.toggle('is-scrolled', scrollY > 40);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+/* cursor */
+const dot = document.querySelector('.c-dot'), ring = document.querySelector('.c-ring'), ringTxt = ring.querySelector('span');
+const R = { x: P.x, y: P.y }; let hoverEl = null;
+document.addEventListener('pointerover', e => { hoverEl = e.target.closest('[data-cursor],[data-cursor-pad],a,button,summary'); });
+addEventListener('pointerdown', () => ring.classList.add('is-down'));
+addEventListener('pointerup', () => ring.classList.remove('is-down'));
+function updateCursor() {
+  R.x += (P.x - R.x) * .2; R.y += (P.y - R.y) * .2;
+  dot.style.transform = `translate3d(${P.x}px,${P.y}px,0)`;
+  ring.style.transform = `translate3d(${R.x}px,${R.y}px,0)`;
+  const pad = hoverEl?.closest('[data-cursor-pad]')?.dataset.cursorPad;
+  const label = pad ? null : hoverEl?.closest('[data-cursor]')?.dataset.cursor;
+  ring.classList.toggle('is-pad', !!pad);
+  ring.classList.toggle('is-label', !!label); ring.classList.toggle('is-hover', !!hoverEl && !label && !pad);
+  if (label || pad) ringTxt.textContent = label || pad;
+}
+
+/* FAQ cursor label */
+document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => {
+  d.dataset.cursor = d.open ? 'Close' : 'Open';
+  if (hoverEl && d.contains(hoverEl)) ringTxt.textContent = d.dataset.cursor;
+}));
+
+/* hex torch + headline sheen */
+const C = { x: innerWidth/2, y: innerHeight*.3 };
+const bigs = [...document.querySelectorAll('.big')];
+function updateTorch() {
+  const tx = fine ? P.x : innerWidth/2, ty = fine ? P.y : innerHeight*.25 + Math.sin(performance.now()/2400)*60;
+  C.x += (tx - C.x) * .12; C.y += (ty - C.y) * .12;
+  root.style.setProperty('--cx', C.x.toFixed(1) + 'px'); root.style.setProperty('--cy', C.y.toFixed(1) + 'px');
+  for (const b of bigs) { const r = b.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) continue;
+    const sx = fine ? ((C.x - r.left) / r.width) * 100 : 50 + Math.sin(performance.now()/1600) * 60;
+    b.style.setProperty('--sx', sx.toFixed(1) + '%'); }
+}
+
+/* magnetic */
+const mags = [...document.querySelectorAll('[data-magnetic]')].map(el => ({ el, x: 0, y: 0 }));
+function updateMagnets() {
+  if (!fine) return;
+  for (const m of mags) {
+    const r = m.el.getBoundingClientRect();
+    if (r.bottom < -100 || r.top > innerHeight + 100) continue;
+    const cx = r.left + r.width/2 - m.x, cy = r.top + r.height/2 - m.y;
+    const dx = P.x - cx, dy = P.y - cy, inside = Math.hypot(dx, dy) < Math.max(r.width, r.height)/2 + 36;
+    const gx = inside ? Math.max(-7, Math.min(7, dx * .12)) : 0, gy = inside ? Math.max(-5, Math.min(5, dy * .14)) : 0;
+    m.x += (gx - m.x) * .16; m.y += (gy - m.y) * .16;
+    m.el.style.transform = `translate3d(${m.x.toFixed(2)}px,${m.y.toFixed(2)}px,0)`;
+  }
+}
+
+/* tilt */
+document.querySelectorAll('.tilt').forEach(el => {
+  el.addEventListener('pointermove', e => {
+    const r = el.getBoundingClientRect(), px = (e.clientX - r.left)/r.width, py = (e.clientY - r.top)/r.height;
+    el.style.setProperty('--mx', px*100 + '%'); el.style.setProperty('--my', py*100 + '%');
+    if (fine) { el.classList.add('is-tilting'); el.style.setProperty('--ry', (px-.5)*9 + 'deg'); el.style.setProperty('--rx', (.5-py)*9 + 'deg'); }
+  });
+  el.addEventListener('pointerleave', () => { el.classList.remove('is-tilting'); el.style.setProperty('--rx','0deg'); el.style.setProperty('--ry','0deg'); });
+});
+
+/* reveal + count-up */
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (!en.isIntersecting) return; io.unobserve(en.target); const el = en.target;
+  if (el.dataset.count !== undefined) {
+    const to = +el.dataset.count, suf = el.dataset.suffix || '', t0 = performance.now();
+    if (reduce) { el.textContent = to + suf; return; }
+    (function step(now){ const k = Math.min((now - t0)/1800, 1); el.textContent = Math.round(to*(1 - Math.pow(1-k, 3))) + suf; if (k < 1) requestAnimationFrame(step); })(t0);
+  } else el.classList.add('is-in');
+}), { threshold: .15 });
+const startReveals = () => document.querySelectorAll('.reveal,[data-count]').forEach(el => io.observe(el));
+
+/* bubble loader */
+const loader = document.getElementById('loader');
+const L = { on: root.classList.contains('is-locked'), t0: performance.now(), loaded: document.readyState === 'complete', phase: 'show', r: 0, k: 0 };
+if (!L.on) { loader.remove(); startReveals(); }
+else {
+  const host = document.getElementById('bubbles'), n = innerWidth < 600 ? 14 : 24;
+  for (let i = 0; i < n; i++) {
+    const s = 10 + Math.pow(Math.random(), 1.6) * 64, d = 4.5 + Math.random() * 4;
+    const b = document.createElement('span'); b.className = 'bub';
+    b.style.cssText = `--x:${(Math.random() * 100).toFixed(1)}%;--s:${s.toFixed(0)}px;--d:${d.toFixed(2)}s;--dl:${(-Math.random() * d).toFixed(2)}s;--w:${(6 + Math.random() * 18).toFixed(0)}px;--o:${(.45 + Math.random() * .5).toFixed(2)}`;
+    b.innerHTML = '<i></i>'; host.appendChild(b);
+  }
+  addEventListener('load', () => L.loaded = true);
+  setTimeout(() => L.loaded = true, 4000);
+  document.getElementById('skip').addEventListener('click', () => { L.loaded = true; L.t0 = -1e9; });
+}
+function updateLoader(dt, now) {
+  if (!L.on) return;
+  if (L.phase === 'show' && L.loaded && now - L.t0 > 2000) {
+    L.phase = 'pop'; L.popAt = now; loader.classList.add('is-pop');
+    try { sessionStorage.setItem('sd-intro', '1'); } catch (_) {}
+  }
+  if (L.phase === 'pop' && now - L.popAt > 160) {
+    if (!L.splashed) { L.splashed = true; splashAt(innerWidth / 2, innerHeight / 2, .8); startReveals(); }
+    L.k = Math.min(L.k + dt / 1.1, 1);
+    const e = L.k < .5 ? 4 * L.k ** 3 : 1 - Math.pow(-2 * L.k + 2, 3) / 2;
+    loader.style.setProperty('--r', (e * Math.hypot(innerWidth, innerHeight) * .56).toFixed(1) + 'px');
+    if (L.k >= 1) { L.on = false; loader.remove(); root.classList.remove('is-locked'); }
+  }
+}
+
+/* word rotator */
+const rot = document.getElementById('rot'), words = [...rot.children]; let wi = 0;
+const fitRot = () => { rot.style.width = words[wi].offsetWidth + 'px'; };
+document.fonts.ready.then(fitRot); addEventListener('resize', fitRot);
+if (!reduce) setInterval(() => {
+  const cur = words[wi]; wi = (wi + 1) % words.length; const nx = words[wi];
+  cur.classList.remove('is-on'); cur.classList.add('is-out'); nx.classList.add('is-on'); fitRot();
+  setTimeout(() => { cur.style.transition = 'none'; cur.classList.remove('is-out'); void cur.offsetWidth; cur.style.transition = ''; }, 820);
+}, 2400);
+
+/* marquee */
+const mq = document.getElementById('mq'), mt = document.getElementById('mt');
+mt.innerHTML += mt.innerHTML + mt.innerHTML;
+let mx = 0, mSpeed = -60, mDir = -1, mOver = false;
+mq.addEventListener('pointerenter', () => mOver = true); mq.addEventListener('pointerleave', () => mOver = false);
+function updateMarquee(dt) {
+  if (mOver && Math.abs(P.vx) > .5) mDir = Math.sign(P.vx);
+  mSpeed += ((mDir*60 + (mOver ? P.vx*14 : 0)) - mSpeed) * .08; mx += mSpeed * dt * (reduce ? .3 : 1);
+  const third = mt.scrollWidth / 3; if (mx < -third) mx += third; if (mx > 0) mx -= third;
+  mt.style.transform = `translate3d(${mx.toFixed(1)}px,0,0)`;
+}
+
+/* inertia drag carousel */
+const view = document.getElementById('view'), track = document.getElementById('track'), dragbar = document.getElementById('dragbar');
+let tx = 0, tv = 0, dragging = false, lastX = 0, downX = 0;
+const tMin = () => Math.min(0, view.clientWidth - track.scrollWidth - 40);
+view.addEventListener('pointerdown', e => { dragging = true; lastX = downX = e.clientX; tv = 0; view.setPointerCapture(e.pointerId); });
+view.addEventListener('pointermove', e => { if (!dragging) return; const d = e.clientX - lastX; lastX = e.clientX; tx += d; tv = d; });
+['pointerup', 'pointercancel'].forEach(t => view.addEventListener(t, () => dragging = false));
+view.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { tv = -e.deltaX * .35; } }, { passive: true });
+function updateCarousel() {
+  if (!dragging) { tx += tv; tv *= .93; const min = tMin(); if (tx > 0) tx += -tx*.15; if (tx < min) tx += (min - tx)*.15; }
+  track.style.transform = `translate3d(${tx.toFixed(1)}px,0,0)`;
+  const min = tMin(), k = min < 0 ? Math.min(Math.max(tx / min, 0), 1) : 0;
+  dragbar.style.transform = `translateX(${k * 233}%)`;
+}
+
+/* polish reveal */
+const sampler = document.createElement('canvas'); sampler.width = 32; sampler.height = 24;
+const sctx = sampler.getContext('2d', { willReadFrequently: true });
+const polishes = [...document.querySelectorAll('[data-polish]')].map(el => {
+  const img = el.querySelector('img'), cv = el.querySelector('canvas'), ctx = cv.getContext('2d');
+  const gC = document.createElement('canvas'), gx = gC.getContext('2d');
+  const mC = document.createElement('canvas'), mxx = mC.getContext('2d');
+  const S = { el, img, cv, ctx, gC, gx, mC, mx: mxx, w: 0, h: 0, dpr: 1, x: null, y: null, tx: null, ty: null, over: false, last: -1e9, dirty: false, ready: false,
+    meter: el.querySelector('[data-shine]'), sampleAt: 0, pct: 0, demo: el.hasAttribute('data-demo') && !reduce ? { t: -1.1 } : null, visible: true };
+  const drawGloss = () => {
+    const W = gC.width, H = gC.height, iw = img.naturalWidth, ih = img.naturalHeight, s = Math.max(W/iw, H/ih);
+    gx.clearRect(0, 0, W, H);
+    gx.filter = 'saturate(1.2) contrast(1.1) brightness(1.06)';
+    gx.drawImage(img, (W - iw*s)/2, (H - ih*s)/2, iw*s, ih*s); gx.filter = 'none';
+    const g = gx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(.3, 'rgba(255,255,255,0)'); g.addColorStop(.48, 'rgba(255,236,180,.12)'); g.addColorStop(.52, 'rgba(255,255,255,.16)'); g.addColorStop(.7, 'rgba(255,255,255,0)');
+    gx.fillStyle = g; gx.fillRect(0, 0, W, H);
+  };
+  const size = () => {
+    const r = el.getBoundingClientRect(); if (!r.width) return;
+    S.dpr = Math.min(devicePixelRatio, 1.5); S.w = r.width; S.h = r.height;
+    for (const c of [cv, gC, mC]) { c.width = Math.round(r.width * S.dpr); c.height = Math.round(r.height * S.dpr); }
+    if (img.complete && img.naturalWidth) { drawGloss(); S.ready = true; }
+    S.dirty = true;
+  };
+  if (img.complete) size(); else img.addEventListener('load', size);
+  addEventListener('resize', size);
+  const local = (cx, cy) => { const r = el.getBoundingClientRect(); S.tx = (cx - r.left) * (S.w / r.width); S.ty = (cy - r.top) * (S.h / r.height); S.over = true; S.demo = null; el.classList.add('is-touched'); };
+  el.addEventListener('pointermove', e => local(e.clientX, e.clientY));
+  el.addEventListener('pointerleave', () => { S.over = false; S.x = null; });
+  el.addEventListener('touchmove', e => { const t = e.touches[0]; if (t) local(t.clientX, t.clientY); }, { passive: true });
+  el.addEventListener('touchend', () => { S.over = false; S.x = null; });
+  new IntersectionObserver(([en]) => S.visible = en.isIntersecting).observe(el);
+  return S;
+});
+function stamp(S, x, y, r) {
+  const X = x*S.dpr, Y = y*S.dpr, Rr = r*S.dpr, g = S.mx.createRadialGradient(X, Y, 0, X, Y, Rr);
+  g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(.55, 'rgba(0,0,0,.9)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  S.mx.fillStyle = g; S.mx.beginPath(); S.mx.arc(X, Y, Rr, 0, Math.PI*2); S.mx.fill();
+}
+function updatePolish(dt, now) {
+  for (const S of polishes) {
+    if (!S.ready || !S.visible) continue;
+    let tx = S.tx, ty = S.ty, active = S.over;
+    if (S.demo) {
+      S.demo.t += dt / 2.2;
+      if (S.demo.t > 1) { S.demo = null; S.x = null; }
+      else if (S.demo.t > 0) { const t = S.demo.t; tx = S.w * (.1 + .8*t); ty = S.h * (.5 + .16*Math.sin(t*Math.PI*3)); active = true; }
+    }
+    if (active && tx != null) {
+      if (S.x == null) { S.x = tx; S.y = ty; }
+      const nx = S.x + (tx - S.x) * .45, ny = S.y + (ty - S.y) * .45;
+      const d = Math.hypot(nx - S.x, ny - S.y), r = Math.min(S.w, S.h) * .12;
+      const n = Math.max(1, Math.ceil(d / (r * .25)));
+      for (let i = 1; i <= n; i++) stamp(S, S.x + (nx - S.x)*i/n, S.y + (ny - S.y)*i/n, r);
+      S.x = nx; S.y = ny; S.last = now; S.dirty = true;
+    } else if (now - S.last > 2600 && S.pct > 0) {
+      S.mx.globalCompositeOperation = 'destination-out'; S.mx.fillStyle = 'rgba(0,0,0,.035)';
+      S.mx.fillRect(0, 0, S.mC.width, S.mC.height); S.mx.globalCompositeOperation = 'source-over'; S.dirty = true;
+    }
+    if (S.dirty) {
+      const { ctx, cv } = S; ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(S.gC, 0, 0);
+      ctx.globalCompositeOperation = 'destination-in'; ctx.drawImage(S.mC, 0, 0); ctx.globalCompositeOperation = 'source-over'; S.dirty = false;
+    }
+    if (now - S.sampleAt > 200) {
+      S.sampleAt = now; sctx.clearRect(0, 0, 32, 24); sctx.drawImage(S.mC, 0, 0, 32, 24);
+      const a = sctx.getImageData(0, 0, 32, 24).data; let sum = 0; for (let i = 3; i < a.length; i += 4) sum += a[i];
+      let pct = Math.round(sum / (32*24*255) * 100); if (pct < 2 && now - S.last > 2600) { S.mx.clearRect(0, 0, S.mC.width, S.mC.height); pct = 0; S.dirty = true; }
+      S.pct = pct; if (S.meter) S.meter.textContent = pct + '%';
+    }
+  }
+}
+
+/* liquid background: black paint, gold glints */
+const canvas = document.getElementById('liquid');
+let renderer = null;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' }); }
+catch (_) { canvas.style.background = 'radial-gradient(60% 50% at 20% 20%, rgba(232,185,49,.14), transparent 70%), radial-gradient(50% 60% at 85% 70%, rgba(154,116,20,.18), transparent 70%), #0A0A0B'; }
+
+let splashAt = () => {};
+const liquidTick = (() => {
+  if (!renderer) return () => {};
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  renderer.setSize(innerWidth, innerHeight, false);
+  const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), quad = new THREE.PlaneGeometry(2, 2);
+  const vert = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
+  let SW = 0, SH = 0, rtA, rtB;
+  const opts = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false };
+  function makeTargets() {
+    const a = innerWidth / innerHeight;
+    SW = a >= 1 ? 320 : Math.round(320 * a); SH = a >= 1 ? Math.round(320 / a) : 320;
+    rtA?.dispose(); rtB?.dispose();
+    rtA = new THREE.WebGLRenderTarget(SW, SH, opts); rtB = new THREE.WebGLRenderTarget(SW, SH, opts);
+  }
+  makeTargets();
+  const simMat = new THREE.ShaderMaterial({
+    uniforms: { prev: { value: null }, texel: { value: new THREE.Vector2() }, drop: { value: new THREE.Vector3(-9, -9, 0) }, radius: { value: .02 }, aspect: { value: 1 } },
+    vertexShader: vert,
+    fragmentShader: `
+      uniform sampler2D prev; uniform vec2 texel; uniform vec3 drop; uniform float radius; uniform float aspect; varying vec2 vUv;
+      void main(){
+        vec4 s = texture2D(prev, vUv);
+        float avg = ( texture2D(prev, vUv + vec2(texel.x,0.)).r + texture2D(prev, vUv - vec2(texel.x,0.)).r
+                    + texture2D(prev, vUv + vec2(0.,texel.y)).r + texture2D(prev, vUv - vec2(0.,texel.y)).r ) * .25;
+        float vel = (s.g + (avg - s.r) * 2.0) * 0.985;
+        float h = (s.r + vel) * 0.997;
+        vec2 d = vUv - drop.xy; d.x *= aspect; float l = length(d);
+        if (l < radius) h += drop.z * (0.5 + 0.5 * cos(3.14159 * l / radius));
+        gl_FragColor = vec4(h, vel, 0., 1.);
+      }`
+  });
+  const simScene = new THREE.Scene(); simScene.add(new THREE.Mesh(quad, simMat));
+  const viewMat = new THREE.ShaderMaterial({
+    uniforms: { tRipple: { value: null }, texel: { value: new THREE.Vector2() }, time: { value: 0 }, aspect: { value: 1 }, scroll: { value: 0 } },
+    vertexShader: vert,
+    fragmentShader: `
+      uniform sampler2D tRipple; uniform vec2 texel; uniform float time; uniform float aspect; uniform float scroll; varying vec2 vUv;
+      float H(vec2 p){ return texture2D(tRipple, p).r; }
+      float blob(vec2 p, vec2 c, float s){ vec2 d = p - c; return exp(-dot(d,d) * s); }
+      float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233))) * 43758.5453); }
+      void main(){
+        vec2 e = texel * 1.5;
+        vec2 n = vec2(H(vUv - vec2(e.x,0.)) - H(vUv + vec2(e.x,0.)), H(vUv - vec2(0.,e.y)) - H(vUv + vec2(0.,e.y)));
+        vec2 uv = vUv + n * 0.35; vec2 p = vec2(uv.x * aspect, uv.y);
+        float t = time * 0.07, sc = scroll * 0.9;
+        vec3 col = vec3(0.036, 0.036, 0.040);
+        col += vec3(0.60, 0.45, 0.08) * 0.20 * blob(p, vec2(aspect * (0.80 + 0.08 * sin(t * 1.3)), 0.82 + 0.06 * cos(t * 1.7) - sc * .5), 2.6);
+        col += vec3(0.91, 0.72, 0.19) * 0.10 * blob(p, vec2(aspect * (0.18 + 0.10 * cos(t)), 0.18 + 0.10 * sin(t * 1.1) + sc * .7), 3.4);
+        col += vec3(0.30, 0.32, 0.36) * 0.10 * blob(p, vec2(aspect * (0.50 + 0.18 * sin(t * .7)), 0.50 + 0.12 * cos(t * .9)), 3.0);
+        // long clear-coat reflection streak
+        float streak = exp(-pow((uv.x - uv.y * 0.55 - 0.25 - 0.1 * sin(t)) * 7.0, 2.0));
+        col += vec3(1.0, 0.86, 0.5) * 0.018 * streak;
+        float l = dot(n, normalize(vec2(-0.55, 0.85)));
+        col += vec3(1.0, 0.86, 0.45) * clamp(l * 10.0, 0.0, 0.55);
+        col -= vec3(0.02, 0.02, 0.02) * clamp(-l * 9.0, 0.0, 1.0);
+        col += (hash(vUv * 900.0 + time) - 0.5) * 0.02;
+        gl_FragColor = vec4(max(col, 0.0), 1.0);
+      }`
+  });
+  const viewScene = new THREE.Scene(); viewScene.add(new THREE.Mesh(quad, viewMat));
+  function step(u, v, s, r = .022) {
+    simMat.uniforms.prev.value = rtA.texture;
+    simMat.uniforms.texel.value.set(1 / SW, 1 / SH);
+    simMat.uniforms.aspect.value = innerWidth / innerHeight;
+    simMat.uniforms.drop.value.set(u, v, s); simMat.uniforms.radius.value = r;
+    renderer.setRenderTarget(rtB); renderer.render(simScene, cam);
+    [rtA, rtB] = [rtB, rtA];
+  }
+  let splash = null;
+  splashAt = (x, y, s = .5) => { splash = { u: x / innerWidth, v: 1 - y / innerHeight, s }; };
+  addEventListener('pointerdown', e => { if (!e.target.closest('a, button, summary, [data-no-splash], [data-polish]')) splashAt(e.clientX, e.clientY, .4); });
+  addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight, false); makeTargets(); });
+  let last = null, drip = 0;
+  return (dt, t) => {
+    if (splash) { step(splash.u, splash.v, splash.s, .05); splash = null; }
+    if (P.moved) {
+      const u = P.x / innerWidth, v = 1 - P.y / innerHeight, sp = Math.min(Math.hypot(P.vx, P.vy) / 40, 1);
+      if (last) step((u + last.u) / 2, (v + last.v) / 2, .015 + sp * .05);
+      step(u, v, .015 + sp * .05); last = { u, v };
+    } else { step(-9, -9, 0); step(-9, -9, 0); last = null; }
+    drip -= dt; if (drip < 0) { drip = 1.2 + Math.random() * 2; step(Math.random(), Math.random(), .04, .015); }
+    renderer.setRenderTarget(null);
+    viewMat.uniforms.tRipple.value = rtA.texture;
+    viewMat.uniforms.texel.value.set(1 / SW, 1 / SH);
+    viewMat.uniforms.time.value = t;
+    viewMat.uniforms.aspect.value = innerWidth / innerHeight;
+    viewMat.uniforms.scroll.value = scrollY / Math.max(document.documentElement.scrollHeight - innerHeight, 1);
+    renderer.render(viewScene, cam);
+  };
+})();
+
+/* main loop */
+let lastT = performance.now();
+function loop(now) {
+  const dt = Math.min((now - lastT) / 1000, .05); lastT = now;
+  P.vx = P.x - P.px; P.vy = P.y - P.py; P.px = P.x; P.py = P.y;
+  updateCursor(); updateMagnets(); updateTorch(); updateMarquee(dt); updateCarousel(); updatePolish(dt, now); updateLoader(dt, now);
+  liquidTick(dt, now / 1000);
+  P.moved = false;
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
